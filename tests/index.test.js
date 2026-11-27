@@ -7,4 +7,8 @@ describe('Testing sayHello fn with different values', () =>{
     const r = sayHello('arda')
     expect(r).toBe("Hello ARDA");
 })
+    it("Should fail when name is NOT a string", () => {
+        expect(()=> sayHello(true)).toThrow("name has to be a String")
+    })
 });
+    

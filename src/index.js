@@ -1,10 +1,8 @@
 export function sayHello(name) {
-    try{
-        return `Hello ${name.toUpperCase()}`;
-    }catch(error){
-        console.log(error.message)
-        return `Hello ${name}`;
+    if (typeof name !== "string") {
+        throw new Error('name has to be a String')
     }
+    return `Hello ${name.toUpperCase()}`
 }
 
 // console.log(sayHello("Arda"))
