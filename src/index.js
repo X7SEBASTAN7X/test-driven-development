@@ -1,9 +1,11 @@
+import { ERROR_MESSAGES } from "./assets/error-msg.js";
+
 export function sayHello(name) {
     if (typeof name !== "string") {
-        throw new Error('name has to be a String')
+        throw new Error(ERROR_MESSAGES.stringErr)
     }
     return `Hello ${name.toUpperCase()}`
 }
 
-// console.log(sayHello("Arda"))
+console.log(sayHello())
 
