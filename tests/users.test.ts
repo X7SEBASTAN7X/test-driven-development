@@ -25,26 +25,60 @@ describe(" User functions", ()=> {
     })
   ).toThrow(ERROR_MESSAGES.emailErr);
 });
+
+  it("should default avatar to null when it is omitted", () => {
+    expect(
+      createUser({
+        email: "email@example.com",
+        name: "userOne",
+      })
+    ).toEqual({
+      avatar: null,
+      email: "email@example.com",
+      name: "userOne",
+    });
+  });
+
+  it.each(["invalid-email", "user@example", ""])(
+    "should throw an error when email is invalid: %s",
+    (email) => {
+      expect(() =>
+        createUser({
+          avatar: null,
+          email,
+          name: "userOne",
+        })
+      ).toThrow(ERROR_MESSAGES.emailErr);
+    }
+  );
   
   // git
-  //     it('should return a user with the right shape', ()=>{
-  //         const newUser = createUser({
-  //   id: 0,
-  //   name: "Juan",
-  //   email: "juan@example.com",
-  //   address: {
-  //     city: "Ixtapa" ,
-  //     country: null
-  //   },
-  //   skills: ['carnicero'],
-  //   avatar: "image.jpg"
-  // })
-  // expect(newUser).toMatchObject({
-  //         id: 0,
-  //         name: "Juan",
-  //         email: "juan@example.com",
-  //         address: {city: "Ixtapa",country: null},
-  //         skills: ['carnicero'],
-  //         avatar: "image.jpg"})
-  //     })
+      it('should return a user with the right shape', ()=>{
+          const newUser = createUser({
+    // id: 0,
+    name: "Juan",
+    email: "juan@example.com",
+    // address: {
+    //   city: "Ixtapa" ,
+    //   country: null
+    // },
+    // skills: ['carnicero'],
+    avatar: "image.jpg"
+  })
+  expect(newUser).toMatchObject({
+          // id: 0,
+          name: "Juan",
+          email: "juan@example.com",
+          // address: {city: "Ixtapa",country: null},
+          // skills: ['carnicero'],
+          avatar: "image.jpg"})
+      })
 })
+
+const userOne = {name: 1,lastname: 2}
+const userTwo = {...userOne}
+
+userTwo.lastname = 3
+
+
+console.log(userOne, userTwo)
